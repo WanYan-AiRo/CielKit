@@ -1,0 +1,69 @@
+[gd_resource type="AnimationNodeStateMachine" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yqgei"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nlyvx"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1ni68"]
+state_machine_type = 1
+states/Fall/node = SubResource("AnimationNodeAnimation_yqgei")
+states/Fall/position = Vector2(500, 70)
+transitions = ["Start", "Fall", SubResource("AnimationNodeStateMachineTransition_nlyvx")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pj7qm"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_23php"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qhgxu"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_d34bd"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_23php")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"walk"
+blend_point_1/node = SubResource("AnimationNodeAnimation_qhgxu")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bbl0g"]
+animation = &"rest"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tcwse"]
+advance_mode = 2
+
+[sub_resource type="Curve" id="Curve_uqqxc"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_82cwk"]
+xfade_time = 0.125
+xfade_curve = SubResource("Curve_uqqxc")
+advance_mode = 2
+advance_condition = &"moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bypo0"]
+advance_mode = 2
+advance_condition = &"stop"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7fop1"]
+advance_mode = 2
+advance_condition = &"airborne"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h8ex7"]
+advance_mode = 2
+advance_condition = &"action"
+
+[resource]
+states/Air/node = SubResource("AnimationNodeStateMachine_1ni68")
+states/Air/position = Vector2(500, 240)
+states/Idle/node = SubResource("AnimationNodeAnimation_pj7qm")
+states/Idle/position = Vector2(320, 100)
+states/Move/node = SubResource("AnimationNodeBlendSpace1D_d34bd")
+states/Move/position = Vector2(500, 100)
+states/Rest/node = SubResource("AnimationNodeAnimation_bbl0g")
+states/Rest/position = Vector2(680, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_tcwse"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_82cwk"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_bypo0"), "Move", "Air", SubResource("AnimationNodeStateMachineTransition_7fop1"), "Idle", "Rest", SubResource("AnimationNodeStateMachineTransition_h8ex7")]

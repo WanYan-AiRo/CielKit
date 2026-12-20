@@ -1,0 +1,305 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "system": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "x11_lab": true,
+  "passed": 54,
+  "failed": 0,
+  "tests": [
+    {
+      "group": "配置計算",
+      "name": "画面未取得時は無効番号",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "画面が存在すれば指定番号を優先",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "保存先の画面がなければ主画面を選ぶ",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "主画面番号も無効なら範囲内に補正",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "左モニターの負座標とタスクバー",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "上モニターと上部パネル",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "作業領域が空なら画面全体に戻す",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "複数画面をまたぐ作業領域を対象画面で切る",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "狭い画面は左上を残す",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "大きい余白でも上端からはみ出さない",
+      "ok": true
+    },
+    {
+      "group": "配置計算",
+      "name": "奇数幅の中央は整数座標",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "標準設定を受理",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "未知バージョンを拒否",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "整数以外の画面番号を拒否",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "負数の余白を拒否",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "上限を超える余白を拒否",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "真偽値の型違いを拒否",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "透過状態の追加保存を拒否",
+      "ok": true
+    },
+    {
+      "group": "設定検査",
+      "name": "欠けた項目を拒否",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "初回は既定値で保存なし",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "ヘッドレスではウィンドウ操作を開始しない",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "5項目全体の変更を受理",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "不正な変更が直前の設定に影響しない",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "取得した辞書を変更しても内部値を維持",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "SaveManagerで第1世代を記録",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "別インスタンスで5項目を復元し操作可能で開始",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "第2世代が優先される",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "別ゲームのスロットとは独立",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "最新破損時は旧世代を復旧",
+      "ok": true
+    },
+    {
+      "group": "保存と復旧",
+      "name": "両世代破損時に上書き拒否",
+      "ok": true
+    },
+    {
+      "name": "パネル39pxと下余白12pxを避けて中央配置",
+      "ok": true,
+      "detail": "(260, 343)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "枠なしで外枠の厚みがゼロ",
+      "ok": true,
+      "detail": "_NET_FRAME_EXTENTS(CARDINAL) = 0, 0, 0, 0",
+      "group": "Linux X11"
+    },
+    {
+      "name": "最前面指定がWMに反映",
+      "ok": true,
+      "detail": "_NET_WM_STATE(ATOM) = _NET_WM_STATE_ABOVE, _NET_WM_STATE_FOCUSED",
+      "group": "Linux X11"
+    },
+    {
+      "name": "背景透明を切ると隅の合成色が変わる",
+      "ok": true,
+      "detail": "[(44, 65, 104), (15, 28, 54)]",
+      "group": "Linux X11"
+    },
+    {
+      "name": "背景透明を戻すと元の色に復帰",
+      "ok": true,
+      "detail": "(44, 65, 104)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "最前面解除がWMに反映",
+      "ok": true,
+      "detail": "_NET_WM_STATE(ATOM) = _NET_WM_STATE_FOCUSED",
+      "group": "Linux X11"
+    },
+    {
+      "name": "枠ありに変更してタイトルバー追加",
+      "ok": true,
+      "detail": "[5, 5, 29, 5]",
+      "group": "Linux X11"
+    },
+    {
+      "name": "装飾込みの下端が作業領域内",
+      "ok": true,
+      "detail": "('0xc00003', 260, 338)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "枠なしに戻して位置復元",
+      "ok": true,
+      "detail": "('0xc00003', 260, 343)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "通常時は背面アプリに届かない",
+      "ok": true,
+      "detail": "[]",
+      "group": "Linux X11"
+    },
+    {
+      "name": "透過時は不透明な猫の上でも背面アプリに届く",
+      "ok": true,
+      "detail": "['HIT (360.0, 488.0)']",
+      "group": "Linux X11"
+    },
+    {
+      "name": "フォーカスがなくても上端のホバーで復帰",
+      "ok": true,
+      "detail": "['HIT (360.0, 488.0)']",
+      "group": "Linux X11"
+    },
+    {
+      "name": "背面クリック後10秒で自動復帰",
+      "ok": true,
+      "detail": "['HIT (360.0, 488.0)', 'HIT (360.0, 488.0)']",
+      "group": "Linux X11"
+    },
+    {
+      "name": "フォーカス中はEscで透過を解除",
+      "ok": true,
+      "detail": "['HIT (360.0, 488.0)', 'HIT (360.0, 488.0)']",
+      "group": "Linux X11"
+    },
+    {
+      "name": "トレイ非対応時は最小化しプロセス存続",
+      "ok": true,
+      "detail": "WM_STATE(WM_STATE):\n\t\twindow state: Iconic\n\t\ticon window: 0x0",
+      "group": "Linux X11"
+    },
+    {
+      "name": "タスクバーからクリックで復帰",
+      "ok": true,
+      "detail": "WM_STATE(WM_STATE):\n\t\twindow state: Normal\n\t\ticon window: 0x0",
+      "group": "Linux X11"
+    },
+    {
+      "name": "余白を24pxに変更",
+      "ok": true,
+      "detail": "('0xc00003', 260, 331)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "実行中の解像度変更を検出して再配置",
+      "ok": true,
+      "detail": "('0xc00003', 132, 379)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "第2仮想モニターの追加を検出",
+      "ok": true,
+      "detail": "Monitors: 2\n 0: +*DUMMY0 1280/339x720/190+0+0  DUMMY0\n 1: +DUMMY1 1024/271x768/203+1280+0  DUMMY1",
+      "group": "Linux X11"
+    },
+    {
+      "name": "新しい仮想画面を選択し下端へ移動",
+      "ok": true,
+      "detail": "('0xc00003', 1412, 418)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "デモの保存ボタンから記録",
+      "ok": true,
+      "detail": "",
+      "group": "Linux X11"
+    },
+    {
+      "name": "第2仮想モニターを切断すると主画面へ戻る",
+      "ok": true,
+      "detail": "('0xc00003', 260, 331)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "再起動で保存した余白と不在画面の代替配置を復元",
+      "ok": true,
+      "detail": "('0xc00003', 260, 331)",
+      "group": "Linux X11"
+    },
+    {
+      "name": "終了ボタンから正常終了し実行エラーなし",
+      "ok": true,
+      "detail": "",
+      "group": "Linux X11"
+    }
+  ]
+}

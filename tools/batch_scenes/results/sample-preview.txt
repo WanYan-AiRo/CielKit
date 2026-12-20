@@ -1,0 +1,29 @@
+--- a/West.tscn
++++ b/West.tscn
+@@ -1,6 +1,7 @@
+ [gd_scene format=3]
+ 
+ [node name="West" type="Node2D"]
++z_index = 2
+ 
+ [node name="Ledge" type="Polygon2D" parent="."]
+ polygon = PackedVector2Array(-32, 0, 32, 0, 21, 6, -21, 6)
+--- a/East.tscn
++++ b/East.tscn
+@@ -1,6 +1,7 @@
+ [gd_scene format=3]
+ 
+ [node name="East" type="Node2D"]
++z_index = 2
+ 
+ [node name="Ledge" type="Polygon2D" parent="."]
+ polygon = PackedVector2Array(-32, 0, 32, 0, 21, 6, -21, 6)
+WARN インスタンス Garden.tscn East ← East.tscn
+WARN インスタンス Garden.tscn West ← West.tscn
+WARN 外部参照 garden.gd （直接参照 1件、編集対象外） Garden.tscn
+直接 East.tscn (root).z_index  0 → 2
+波及 Garden.tscn East.z_index  0 → 2
+波及 Garden.tscn West.z_index  0 → 2
+直接 West.tscn (root).z_index  0 → 2
+検証用コピー 3シーン読込成功 / 2ファイル変更 / 実効値の変化 4件
+PREVIEW 8b428cc4c8e214250708116011ee6f37ac63b899f3885b0b4095d66045f0f881

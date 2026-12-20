@@ -1,0 +1,14 @@
+{
+  "runs_completed": 5,
+  "all_runs_ok": true,
+  "first_standard_minus_early_s": [
+    1.16265,
+    3.02388
+  ],
+  "earlier_in_both_pairs": true,
+  "devices": [
+    "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)"
+  ],
+  "software_renderer_detected": true,
+  "manual_check": "Match the OpenGL device in every run to the physical adapter and driver in environment.json."
+}

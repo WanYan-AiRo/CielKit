@@ -1,0 +1,33 @@
+4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+route_a first_step=A
+route_b first_step=B
+tie_ab first_step=B
+tie_ba first_step=A
+PASS stable repeat, explicit tree path, graph pan/IDs and external resource
+PASS standalone resource preserves graph and omits scene parameters
+PASS mixed scopes and missing tree return 2
+PASS one saved blend parameter changed in isolation
+PASS ambiguous selection and unsupported state rejected
+PASS 13 expected differences, no extra entries
+PASS 【経路に影響し得る座標】1件
+  ~ A    [50.0, 0.0] → [50.0, 300.0]
+PASS 【遷移順】1件
+  ~ Origin    ["A", "B"] → ["B", "A"]
+【ノード】3件
+  ~ Air/Fall / animation    "fall" → "fall_fast"
+  + Dash    AnimationNodeAnimation / dash
+  - Rest    AnimationNodeAnimation / rest
+【遷移】6件
+  + Idle → Dash    Auto, condition='action', priority=1
+  ~ Idle → Move / priority    1 → 2
+  ~ Idle → Move / xfade_curve.points[1].y    0.5 → 0.75
+  ~ Idle → Move / xfade_time    0.125 → 0.25
+  - Idle → Rest    Auto, condition='action', priority=1
+  ~ Move → Air / advance_condition    "airborne" → "jump"
+【パラメータ】4件
+  ~ parameters/Move/blend_position    0.25 → 0.75
+  - parameters/conditions/airborne    false
+  + parameters/conditions/jump    false
+  ~ parameters/conditions/moving    false → true

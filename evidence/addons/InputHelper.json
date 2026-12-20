@@ -1,0 +1,348 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "system": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "capture": true,
+  "results": [
+    {
+      "group": "unit",
+      "id": "defaults",
+      "name": "初期表示がキーボードでジャンプはSpace、ダッシュはK",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "key_down",
+      "name": "Aで左入力と押下の立ち上がりを取得",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "echo",
+      "name": "キーリピートによる二重発火を防止",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "opposed",
+      "name": "左右同時押しで移動量が0",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "release",
+      "name": "左を離すと右への移動を継続",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "quick_tap",
+      "name": "同一更新内の短いタップでも押下と解放を記録",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "south",
+      "name": "パッド下ボタンでジャンプしパッド表示へ切り替え",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "ignored",
+      "name": "未登録キー、リピート、Ctrl付き、解放、マウス移動で切り替えない",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "switch",
+      "name": "パッドでジャンプ中にSpaceを押すと表示を戻し重複ジャンプを防止",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "shared_hold",
+      "name": "パッドを離してもキーボードの押下を維持",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "last_release",
+      "name": "最後の入力元を離すと解放を1回通知",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "drift",
+      "name": "左スティックの0.50入力を無視",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "stick_left",
+      "name": "左スティックの負方向で左移動",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "stick_hold",
+      "name": "一度入力した方向は0.41でも保持",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "stick_reverse",
+      "name": "方向反転時に解放と押下を区別",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "stick_release",
+      "name": "中立付近の0.25で停止",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "dpad_stick",
+      "name": "十字キーを離しても同方向のスティックを保持",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "unplug_other",
+      "name": "別パッドの切断通知で対象機器の入力だけ解除",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "unplug_active",
+      "name": "使用中パッドの切断通知でキーボード表示へ復帰",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "reconnect",
+      "name": "再接続通知だけでは切り替えず、再入力でパッド表示へ移行",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "focus_out",
+      "name": "フォーカス喪失通知で押しっぱなしを解除",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "listen_isolated",
+      "name": "キー設定の待機中にパッドから操作させない",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "duplicate",
+      "name": "他の操作と重複するキーを拒否して再入力待ち",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "unsupported",
+      "name": "対象外のF1を拒否",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "cancel",
+      "name": "Escでキャンセルして元の割り当てを維持",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "bind_key",
+      "name": "Jへの割り当て直後に意図せずジャンプしない",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "new_key",
+      "name": "元のSpaceが無効になりJでジャンプ",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "bind_pad",
+      "name": "ダッシュをBからXへ変更して旧ボタンを無効化",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "inject",
+      "name": "操作名の注入では機器表示を変えず未知の操作は拒否",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "atomic",
+      "name": "不正な設定値を一括拒否し既存値を保持",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "fraction",
+      "name": "小数のキーコードを拒否",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "duplicate_map",
+      "name": "重複設定と空の設定を拒否",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "reset",
+      "name": "初期値へ復帰して古い入力をクリア",
+      "ok": true
+    },
+    {
+      "group": "unit",
+      "id": "inputmap",
+      "name": "InputMapの登録アクション一覧を維持",
+      "ok": true
+    },
+    {
+      "group": "save",
+      "id": "empty",
+      "name": "設定がない初回は既定値を維持",
+      "ok": true
+    },
+    {
+      "group": "save",
+      "id": "written",
+      "name": "SaveManagerで異なる2世代を保存",
+      "ok": true
+    },
+    {
+      "group": "save",
+      "id": "future",
+      "name": "未知の設定スキーマ版を拒否",
+      "ok": true
+    },
+    {
+      "group": "load",
+      "id": "restored",
+      "name": "別プロセスで最新のJとXを復元",
+      "ok": true
+    },
+    {
+      "group": "load",
+      "id": "restored_input",
+      "name": "復元後のJとXが同一更新で機能",
+      "ok": true
+    },
+    {
+      "group": "load",
+      "id": "recovered",
+      "name": "最新ファイルを破損させ旧世代のWとBに復旧",
+      "ok": true
+    },
+    {
+      "group": "load",
+      "id": "blocked",
+      "name": "両世代破損時は上書きを拒否し現在値を維持",
+      "ok": true
+    },
+    {
+      "group": "demo",
+      "id": "ui_bind",
+      "name": "ボタン信号とGodotのキーイベントで表示をJへ変更",
+      "ok": true
+    },
+    {
+      "group": "demo",
+      "id": "ui_load",
+      "name": "保存、初期値、読込の順で表示を復元",
+      "ok": true
+    },
+    {
+      "group": "demo",
+      "id": "ui_prompt",
+      "name": "Godotのパッドイベントで画面の機器名と操作表示を変更",
+      "ok": true
+    },
+    {
+      "group": "doctor",
+      "id": "startup",
+      "name": "既存の共通CLIで静的検査、インポート、起動試験",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "keyboard_pad_match",
+      "name": "キーボードとゲームパッドの状態履歴が全96フレームで一致",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "keyboard_script_match",
+      "name": "キーボードと操作名再生の状態履歴が全96フレームで一致",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "move_right",
+      "name": "初期位置から右へ移動",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "left_return",
+      "name": "左入力で折り返し",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "jump_land",
+      "name": "ジャンプ1回と着地を確認",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "two_dashes",
+      "name": "空中を含むダッシュ2回",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "keyboard_prompt",
+      "name": "キーボード操作時のSpaceとK表示",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "pad_prompt",
+      "name": "ゲームパッド操作時のAとB表示",
+      "ok": true
+    },
+    {
+      "group": "test",
+      "id": "replay_prompt_stable",
+      "name": "操作名再生中は直前のパッド表示を維持",
+      "ok": true
+    },
+    {
+      "group": "capture",
+      "id": "screenshots",
+      "name": "撮影指定3枚とAVIを保存し撮影中の全判定に合格",
+      "ok": true
+    },
+    {
+      "group": "capture",
+      "id": "capture_match",
+      "name": "撮影時とヘッドレス時の3経路の履歴が全件一致",
+      "ok": true
+    }
+  ]
+}

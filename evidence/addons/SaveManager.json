@@ -1,0 +1,757 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "passed": 26,
+  "checks": [
+    "01 empty slot does not create save data",
+    "02 first save to A",
+    "03 restart preserves Japanese text and numbers",
+    "04 newer generation B selected after restart",
+    "05 A/B rotation for third save",
+    "06 slots independent",
+    "07 invalid HP rejected without changing current data",
+    "08 invalid slot identifiers rejected",
+    "09 valid JSON with bad checksum falls back to 20 without writing",
+    "10 next save reuses damaged side and preserves healthy generation",
+    "11 truncated latest generation recovers backup",
+    "12 two corrupt generations fail closed",
+    "13 legacy coins becomes gold, stage defaults to 1, original intact",
+    "14 explicit re-save persists migrated data as v2 with v1 backup",
+    "15 invalid legacy data blocks migration and overwrite",
+    "16 unknown future version blocks downgrade and overwrite",
+    "17 mismatched slot detected",
+    "18 over 1 MiB refused",
+    "19 directory at file path is an I/O error",
+    "20 injected rename failure preserves committed data",
+    "21 process killed after staging, before rename: 20 restored after restart",
+    "22 stale temporary file safely reused",
+    "23 demo scene buttons play, save, load, switch slot",
+    "24 demo data survives process restart",
+    "25 ambiguous equal generations cannot be auto-selected or overwritten",
+    "26 single corrupt generation is not mistaken for an empty slot"
+  ],
+  "operations": [
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "empty"
+      }
+    },
+    {
+      "task": 10,
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 10,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 10,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 20,
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 20,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 20,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 30,
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 30,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 30,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 70,
+      "slot": "extra",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 70,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "extra",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 70,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 30,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "bad",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "invalid_data"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 30,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 99,
+      "slot": "../x",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "invalid_config"
+      }
+    },
+    {
+      "task": 99,
+      "slot": "UPPER",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "invalid_config"
+      }
+    },
+    {
+      "task": 99,
+      "slot": "a/b",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "invalid_config"
+      }
+    },
+    {
+      "task": 99,
+      "slot": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "invalid_config"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 20,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "recovered"
+      }
+    },
+    {
+      "task": 40,
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 40,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 40,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 20,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "recovered"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "corrupt"
+      }
+    },
+    {
+      "task": 55,
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "corrupt"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "old",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 42,
+          "hp": 75,
+          "name": "ろ",
+          "stage": 1
+        },
+        "generation": 1,
+        "migrated": true,
+        "ok": true,
+        "side": "a",
+        "source_version": 1,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "resave",
+      "slot": "old",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 42,
+          "hp": 75,
+          "name": "ろ",
+          "stage": 1
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "old",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 42,
+          "hp": 75,
+          "name": "ろ",
+          "stage": 1
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "broken_v1",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "invalid_data"
+      }
+    },
+    {
+      "task": 1,
+      "slot": "broken_v1",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "invalid_data"
+      }
+    },
+    {
+      "task": 10,
+      "slot": "newer",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 10,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "newer",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "future_version"
+      }
+    },
+    {
+      "task": 1,
+      "slot": "newer",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "future_version"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "foreign",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "wrong_slot"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "huge",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "too_large"
+      }
+    },
+    {
+      "task": 7,
+      "slot": "blocked",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "io_error"
+      }
+    },
+    {
+      "task": 60,
+      "slot": "fail_case",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 60,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "fail",
+      "slot": "fail_case",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "commit_failed"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "fail_case",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 60,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 10,
+      "slot": "power",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 10,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 20,
+      "slot": "power",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 20,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "pause",
+      "slot": "power",
+      "exit": -9,
+      "intentional_kill": true
+    },
+    {
+      "task": "load",
+      "slot": "power",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 20,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 2,
+        "migrated": false,
+        "ok": true,
+        "side": "b",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 77,
+      "slot": "power",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 77,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "power",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 77,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 3,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "demo",
+      "slot": "quick",
+      "exit": 0,
+      "result": {
+        "message": "Load: empty",
+        "restored": {
+          "gold": 10,
+          "hp": 95,
+          "name": "Ciel",
+          "stage": 2
+        },
+        "second": {
+          "gold": 0,
+          "hp": 100,
+          "name": "Ciel",
+          "stage": 1
+        },
+        "slot": "two"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "one",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 10,
+          "hp": 95,
+          "name": "Ciel",
+          "stage": 2
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": 11,
+      "slot": "collision",
+      "exit": 0,
+      "result": {
+        "data": {
+          "gold": 11,
+          "hp": 90,
+          "name": "勇者シエル",
+          "stage": 3
+        },
+        "generation": 1,
+        "migrated": false,
+        "ok": true,
+        "side": "a",
+        "source_version": 2,
+        "status": "ok"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "collision",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "conflict"
+      }
+    },
+    {
+      "task": 12,
+      "slot": "collision",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "conflict"
+      }
+    },
+    {
+      "task": "load",
+      "slot": "alone",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "corrupt"
+      }
+    },
+    {
+      "task": 10,
+      "slot": "alone",
+      "exit": 0,
+      "result": {
+        "ok": false,
+        "status": "corrupt"
+      }
+    }
+  ]
+}

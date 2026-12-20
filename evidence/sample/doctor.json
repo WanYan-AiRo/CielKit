@@ -1,0 +1,13 @@
+{
+  "checked_files": 10,
+  "text_uid_declarations": 0,
+  "text_uid_references": 0,
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "config_features": [
+    "4.7"
+  ],
+  "main_scene": "res://Garden.tscn",
+  "stretch_aspect": "keep",
+  "export_presets_present": false,
+  "findings": []
+}

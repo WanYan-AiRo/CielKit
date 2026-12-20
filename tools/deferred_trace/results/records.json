@@ -1,0 +1,484 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "checks_passed": 14,
+  "checks": [
+    "Native Object and Callable deferred errors have the same target-only frame",
+    "Normal callback executed exactly once",
+    "Two different source files and registration lines distinguished",
+    "Identical runtime errors paired to their respective tickets",
+    "push_error paired to the script frame",
+    "Nested queue preserves parent and immediate origin",
+    "Freed target skipped",
+    "Warning remains distinct",
+    "Multiple errors under one registration",
+    "Argument mismatch is visible",
+    "Untraced callback and worker thread excluded",
+    "Later argument-list mutation did not change the queued call",
+    "Repeated registration on one line distinguished by ID",
+    "Continuation after await outside scope, new registration starts a new chain"
+  ],
+  "runs": {
+    "traced": {
+      "1": {
+        "id": 1,
+        "issues": [],
+        "method": "update_slot",
+        "origin": {
+          "function": "_init",
+          "line": 8,
+          "source": "res://demo/traced.gd"
+        },
+        "parent": 0,
+        "status": "returned"
+      },
+      "2": {
+        "id": 2,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "update_slot",
+                "line": 5,
+                "source": "res://demo/worker.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Out of bounds get index '3' (on base: 'Array')",
+            "reported_at": {
+              "function": "update_slot",
+              "line": 5,
+              "source": "res://demo/worker.gd"
+            },
+            "type": 2
+          }
+        ],
+        "method": "update_slot",
+        "origin": {
+          "function": "submit_traced",
+          "line": 9,
+          "source": "res://demo/menu.gd"
+        },
+        "parent": 0,
+        "status": "error_logged"
+      },
+      "3": {
+        "id": 3,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "update_slot",
+                "line": 5,
+                "source": "res://demo/worker.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Out of bounds get index '3' (on base: 'Array')",
+            "reported_at": {
+              "function": "update_slot",
+              "line": 5,
+              "source": "res://demo/worker.gd"
+            },
+            "type": 2
+          }
+        ],
+        "method": "update_slot",
+        "origin": {
+          "function": "_init",
+          "line": 10,
+          "source": "res://demo/traced.gd"
+        },
+        "parent": 0,
+        "status": "error_logged"
+      },
+      "4": {
+        "id": 4,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "validate",
+                "line": 8,
+                "source": "res://demo/worker.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Missing animation: Dash",
+            "reported_at": {
+              "function": "push_error",
+              "line": 1023,
+              "source": "core/variant/variant_utility.cpp"
+            },
+            "type": 0
+          }
+        ],
+        "method": "validate",
+        "origin": {
+          "function": "_init",
+          "line": 11,
+          "source": "res://demo/traced.gd"
+        },
+        "parent": 0,
+        "status": "error_logged"
+      }
+    },
+    "edge_cases": {
+      "1": {
+        "id": 1,
+        "issues": [],
+        "method": "schedule_child",
+        "origin": {
+          "function": "_init",
+          "line": 8,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 0,
+        "status": "returned"
+      },
+      "2": {
+        "id": 2,
+        "issues": [],
+        "method": "queue_free",
+        "origin": {
+          "function": "_init",
+          "line": 10,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 0,
+        "status": "skipped_invalid_target"
+      },
+      "3": {
+        "id": 3,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "warn_only",
+                "line": 25,
+                "source": "res://demo/edge_cases.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Intentional warning",
+            "reported_at": {
+              "function": "push_warning",
+              "line": 1033,
+              "source": "core/variant/variant_utility.cpp"
+            },
+            "type": 1
+          }
+        ],
+        "method": "warn_only",
+        "origin": {
+          "function": "_init",
+          "line": 12,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 0,
+        "status": "warning_logged"
+      },
+      "4": {
+        "id": 4,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "two_errors",
+                "line": 28,
+                "source": "res://demo/edge_cases.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "First diagnostic",
+            "reported_at": {
+              "function": "push_error",
+              "line": 1023,
+              "source": "core/variant/variant_utility.cpp"
+            },
+            "type": 0
+          },
+          {
+            "frames": [
+              {
+                "function": "two_errors",
+                "line": 29,
+                "source": "res://demo/edge_cases.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Second diagnostic",
+            "reported_at": {
+              "function": "push_error",
+              "line": 1023,
+              "source": "core/variant/variant_utility.cpp"
+            },
+            "type": 0
+          }
+        ],
+        "method": "two_errors",
+        "origin": {
+          "function": "_init",
+          "line": 13,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 0,
+        "status": "error_logged"
+      },
+      "5": {
+        "id": 5,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Invalid call to function 'RefCounted(worker.gd)::update_slot (Callable)'. Expected 1 argument(s).",
+            "reported_at": {
+              "function": "_invoke",
+              "line": 50,
+              "source": "res://cielkit/deferred_trace.gd"
+            },
+            "type": 2
+          }
+        ],
+        "method": "update_slot",
+        "origin": {
+          "function": "_init",
+          "line": 14,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 0,
+        "status": "error_logged"
+      },
+      "6": {
+        "id": 6,
+        "issues": [],
+        "method": "worker_during_callback",
+        "origin": {
+          "function": "_init",
+          "line": 15,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 0,
+        "status": "returned"
+      },
+      "7": {
+        "id": 7,
+        "issues": [],
+        "method": "update_slot",
+        "origin": {
+          "function": "_init",
+          "line": 17,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 0,
+        "status": "returned"
+      },
+      "8": {
+        "id": 8,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "update_slot",
+                "line": 5,
+                "source": "res://demo/worker.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Out of bounds get index '7' (on base: 'Array')",
+            "reported_at": {
+              "function": "update_slot",
+              "line": 5,
+              "source": "res://demo/worker.gd"
+            },
+            "type": 2
+          }
+        ],
+        "method": "update_slot",
+        "origin": {
+          "function": "schedule_child",
+          "line": 22,
+          "source": "res://demo/edge_cases.gd"
+        },
+        "parent": 1,
+        "status": "error_logged"
+      }
+    },
+    "boundary": {
+      "1": {
+        "id": 1,
+        "issues": [],
+        "method": "update_slot",
+        "origin": {
+          "function": "_init",
+          "line": 8,
+          "source": "res://demo/boundary.gd"
+        },
+        "parent": 0,
+        "status": "returned"
+      },
+      "2": {
+        "id": 2,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "update_slot",
+                "line": 5,
+                "source": "res://demo/worker.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Out of bounds get index '3' (on base: 'Array')",
+            "reported_at": {
+              "function": "update_slot",
+              "line": 5,
+              "source": "res://demo/worker.gd"
+            },
+            "type": 2
+          }
+        ],
+        "method": "update_slot",
+        "origin": {
+          "function": "_init",
+          "line": 8,
+          "source": "res://demo/boundary.gd"
+        },
+        "parent": 0,
+        "status": "error_logged"
+      },
+      "3": {
+        "id": 3,
+        "issues": [],
+        "method": "resume_later",
+        "origin": {
+          "function": "_init",
+          "line": 9,
+          "source": "res://demo/boundary.gd"
+        },
+        "parent": 0,
+        "status": "returned"
+      },
+      "4": {
+        "id": 4,
+        "issues": [
+          {
+            "frames": [
+              {
+                "function": "update_slot",
+                "line": 5,
+                "source": "res://demo/worker.gd"
+              },
+              {
+                "function": "_invoke",
+                "line": 50,
+                "source": "res://cielkit/deferred_trace.gd"
+              },
+              {
+                "function": "_dispatch",
+                "line": 37,
+                "source": "res://cielkit/deferred_trace.gd"
+              }
+            ],
+            "message": "Out of bounds get index '8' (on base: 'Array')",
+            "reported_at": {
+              "function": "update_slot",
+              "line": 5,
+              "source": "res://demo/worker.gd"
+            },
+            "type": 2
+          }
+        ],
+        "method": "update_slot",
+        "origin": {
+          "function": "resume_later",
+          "line": 14,
+          "source": "res://demo/boundary.gd"
+        },
+        "parent": 0,
+        "status": "error_logged"
+      }
+    }
+  }
+}

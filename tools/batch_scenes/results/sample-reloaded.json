@@ -1,0 +1,17 @@
+{
+  "East.tscn": {
+    ".": 2,
+    "Ledge": 0
+  },
+  "Garden.tscn": {
+    ".": 0,
+    "East": 2,
+    "East/Ledge": 0,
+    "West": 2,
+    "West/Ledge": 0
+  },
+  "West.tscn": {
+    ".": 2,
+    "Ledge": 0
+  }
+}

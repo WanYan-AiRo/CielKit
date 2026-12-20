@@ -1,0 +1,16 @@
+【ノード】3件
+  ~ Air/Fall / animation    "fall" → "fall_fast"
+  + Dash    AnimationNodeAnimation / dash
+  - Rest    AnimationNodeAnimation / rest
+【遷移】6件
+  + Idle → Dash    Auto, condition='action', priority=1
+  ~ Idle → Move / priority    1 → 2
+  ~ Idle → Move / xfade_curve.points[1].y    0.5 → 0.75
+  ~ Idle → Move / xfade_time    0.125 → 0.25
+  - Idle → Rest    Auto, condition='action', priority=1
+  ~ Move → Air / advance_condition    "airborne" → "jump"
+【パラメータ】4件
+  ~ parameters/Move/blend_position    0.25 → 0.75
+  - parameters/conditions/airborne    false
+  + parameters/conditions/jump    false
+  ~ parameters/conditions/moving    false → true

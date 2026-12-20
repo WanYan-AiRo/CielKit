@@ -1,0 +1,122 @@
+[
+  {
+    "name": "同じゲームIDで3領域とも初回状態",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "UIとゲームで音声と入力の実体を共有",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "二重初期化と二重オープンを拒否",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "設定中は再生入力を遮断",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "設定中のクリック透過・画面変更を拒否",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "仮音量を反映しキャンセルで復元",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "デモの保存ボタンで進行を独立保存",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "デスクトップ設定を別スロットに保存",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "不正な設定は有効値を変えない",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "設定を開くと透過を解除・画面なしでは開始拒否",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "割り当て待ちでは保存させない",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "UIの候補を保存後に入力と音量を確定",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "確定後の操作再生と解放",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "進行・設定・常駐の各第1世代が共存",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "別IDでデスクトップを無効化し既存設定から分離",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "別インスタンスの終了後も共有音声バスを保持",
+    "ok": true,
+    "phase": "write"
+  },
+  {
+    "name": "別プロセスで進行データを復元",
+    "ok": true,
+    "phase": "restart"
+  },
+  {
+    "name": "再起動後にUI音量と入力表示が一致",
+    "ok": true,
+    "phase": "restart"
+  },
+  {
+    "name": "常駐設定を復元し透過OFFで開始",
+    "ok": true,
+    "phase": "restart"
+  },
+  {
+    "name": "設定だけを第2世代に更新",
+    "ok": true,
+    "phase": "restart"
+  },
+  {
+    "name": "不正な進行データを拒否し設定を維持",
+    "ok": true,
+    "phase": "restart"
+  },
+  {
+    "name": "設定だけ旧世代から音量とキーを復旧",
+    "ok": true,
+    "phase": "damage"
+  },
+  {
+    "name": "常駐設定の破損を通知して保存拒否・仮変更を復元",
+    "ok": true,
+    "phase": "damage"
+  },
+  {
+    "name": "他の2領域が破損しても進行データと操作は有効",
+    "ok": true,
+    "phase": "damage"
+  }
+]

@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CIEL_QUEUE {"id":1,"method":"update_slot","origin":{"function":"_init","line":8,"source":"res://demo/boundary.gd"},"parent":0}
+CIEL_QUEUE {"id":2,"method":"update_slot","origin":{"function":"_init","line":8,"source":"res://demo/boundary.gd"},"parent":0}
+CIEL_QUEUE {"id":3,"method":"resume_later","origin":{"function":"_init","line":9,"source":"res://demo/boundary.gd"},"parent":0}
+Slot 0 = ready
+[Ciel #1] res://demo/boundary.gd:8 (_init) -> update_slot [returned]
+CIEL_RESULT {"id":1,"issues":[],"method":"update_slot","origin":{"function":"_init","line":8,"source":"res://demo/boundary.gd"},"parent":0,"status":"returned"}
+SCRIPT ERROR: Out of bounds get index '3' (on base: 'Array')
+          at: update_slot (res://demo/worker.gd:5)
+          GDScript backtrace (most recent call first):
+              [0] update_slot (res://demo/worker.gd:5)
+              [1] _invoke (res://cielkit/deferred_trace.gd:50)
+              [2] _dispatch (res://cielkit/deferred_trace.gd:37)
+[Ciel #2] res://demo/boundary.gd:8 (_init) -> update_slot [error_logged]
+  [Ciel #2] res://demo/worker.gd:5 (update_slot) | Out of bounds get index '3' (on base: 'Array')
+CIEL_RESULT {"id":2,"issues":[{"frames":[{"function":"update_slot","line":5,"source":"res://demo/worker.gd"},{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},{"function":"_dispatch","line":37,"source":"res://cielkit/deferred_trace.gd"}],"message":"Out of bounds get index '3' (on base: 'Array')","reported_at":{"function":"update_slot","line":5,"source":"res://demo/worker.gd"},"type":2}],"method":"update_slot","origin":{"function":"_init","line":8,"source":"res://demo/boundary.gd"},"parent":0,"status":"error_logged"}
+[Ciel #3] res://demo/boundary.gd:9 (_init) -> resume_later [returned]
+CIEL_RESULT {"id":3,"issues":[],"method":"resume_later","origin":{"function":"_init","line":9,"source":"res://demo/boundary.gd"},"parent":0,"status":"returned"}
+ERROR: After await, outside scope
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] resume_later (res://demo/boundary.gd:13)
+CIEL_QUEUE {"id":4,"method":"update_slot","origin":{"function":"resume_later","line":14,"source":"res://demo/boundary.gd"},"parent":0}
+SCRIPT ERROR: Out of bounds get index '8' (on base: 'Array')
+          at: update_slot (res://demo/worker.gd:5)
+          GDScript backtrace (most recent call first):
+              [0] update_slot (res://demo/worker.gd:5)
+              [1] _invoke (res://cielkit/deferred_trace.gd:50)
+              [2] _dispatch (res://cielkit/deferred_trace.gd:37)
+[Ciel #4] res://demo/boundary.gd:14 (resume_later) -> update_slot [error_logged]
+  [Ciel #4] res://demo/worker.gd:5 (update_slot) | Out of bounds get index '8' (on base: 'Array')
+CIEL_RESULT {"id":4,"issues":[{"frames":[{"function":"update_slot","line":5,"source":"res://demo/worker.gd"},{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},{"function":"_dispatch","line":37,"source":"res://cielkit/deferred_trace.gd"}],"message":"Out of bounds get index '8' (on base: 'Array')","reported_at":{"function":"update_slot","line":5,"source":"res://demo/worker.gd"},"type":2}],"method":"update_slot","origin":{"function":"resume_later","line":14,"source":"res://demo/boundary.gd"},"parent":0,"status":"error_logged"}

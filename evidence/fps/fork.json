@@ -1,0 +1,28 @@
+{
+  "version": "4.7.2.stable.custom_build.ed1daf0bf",
+  "variant": "fork",
+  "samples": {
+    "short_default": [],
+    "short_standard": [],
+    "long_standard": [
+      [
+        "60",
+        "16.66"
+      ],
+      [
+        "60",
+        "16.66"
+      ]
+    ],
+    "short_opt_in": [
+      [
+        "49",
+        "20.40"
+      ],
+      [
+        "60",
+        "16.66"
+      ]
+    ]
+  }
+}

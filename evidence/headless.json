@@ -1,0 +1,78 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "addons": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "capture": false,
+    "x11_lab": false,
+    "suites": [
+      {
+        "suite": "SaveManager",
+        "total": 26,
+        "passed": 26,
+        "failed": 0
+      },
+      {
+        "suite": "AudioManager",
+        "total": 32,
+        "passed": 32,
+        "failed": 0
+      },
+      {
+        "suite": "InputHelper",
+        "total": 54,
+        "passed": 54,
+        "failed": 0
+      },
+      {
+        "suite": "UIComponents",
+        "total": 54,
+        "passed": 54,
+        "failed": 0
+      },
+      {
+        "suite": "DesktopResident",
+        "total": 30,
+        "passed": 30,
+        "failed": 0
+      },
+      {
+        "suite": "integration",
+        "total": 24,
+        "passed": 24,
+        "failed": 0
+      }
+    ],
+    "total": 220,
+    "passed": 220,
+    "failed": 0
+  },
+  "sample": {
+    "diagnostics": 0,
+    "checks": {
+      "first": true,
+      "fourth": true,
+      "released": true,
+      "second": true,
+      "spawn": true,
+      "stopped": true,
+      "third": true
+    },
+    "matching_samples": 160,
+    "marker": {
+      "desktop": "empty",
+      "game": "Signal Garden",
+      "progress": "empty",
+      "settings": "empty"
+    },
+    "original_unchanged": true,
+    "animation_differences": 13,
+    "deferred_origin": {
+      "function": "_initialize",
+      "line": 7,
+      "source": "res://cielkit/replay.gd"
+    },
+    "rgb_changed_pixels": null
+  }
+}

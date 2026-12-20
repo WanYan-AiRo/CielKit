@@ -1,0 +1,15 @@
+.godot/
+.import/
+__pycache__/
+*.py[cod]
+*.exe
+*.x86_64
+SunEngin
+*.pck
+!tools/fps/probe/probe.pck
+*.avi
+*.zip
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

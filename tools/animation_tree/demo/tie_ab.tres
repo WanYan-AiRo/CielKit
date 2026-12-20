@@ -1,0 +1,32 @@
+[gd_resource type="AnimationNodeStateMachine" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_30nfy"]
+animation = &"A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d0ng3"]
+animation = &"B"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kunbw"]
+animation = &"Goal"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_56yt4"]
+animation = &"Origin"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uqgfs"]
+xfade_time = 0.25
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ysndg"]
+xfade_time = 0.25
+advance_mode = 2
+
+[resource]
+states/A/node = SubResource("AnimationNodeAnimation_30nfy")
+states/A/position = Vector2(50, 0)
+states/B/node = SubResource("AnimationNodeAnimation_d0ng3")
+states/B/position = Vector2(50, 80)
+states/Goal/node = SubResource("AnimationNodeAnimation_kunbw")
+states/Goal/position = Vector2(100, 0)
+states/Origin/node = SubResource("AnimationNodeAnimation_56yt4")
+states/Origin/position = Vector2(0, 0)
+transitions = ["Origin", "A", SubResource("AnimationNodeStateMachineTransition_uqgfs"), "Origin", "B", SubResource("AnimationNodeStateMachineTransition_ysndg")]

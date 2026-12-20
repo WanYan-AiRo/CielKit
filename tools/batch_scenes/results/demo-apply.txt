@@ -1,0 +1,31 @@
+--- a/Base.tscn
++++ b/Base.tscn
+@@ -5,7 +5,7 @@
+ [node name="Base" type="Node2D"]
+ 
+ [node name="Badge" type="Label" parent="."]
+-text = "WAIT"
++text = "READY"
+ label_settings = ExtResource("1_style")
+ 
+ [node name="Other" type="Label" parent="."]
+--- a/Shop.tscn
++++ b/Shop.tscn
+@@ -6,4 +6,4 @@
+ 
+ [node name="Badge" type="Label" parent="."]
+ label_settings = ExtResource("1_style")
+-text = "CLOSED"
++text = "READY"
+WARN 継承先 Child.tscn ← Base.tscn
+WARN 継承先 Pinned.tscn ← Base.tscn
+WARN インスタンス Screen.tscn Card ← Child.tscn
+WARN 外部参照 shared.tres （直接参照 2件、編集対象外） Base.tscn, Shop.tscn
+WARN 波及なし（個別値など） Pinned.tscn
+直接 Base.tscn Badge.text  'WAIT' → 'READY'
+波及 Child.tscn Badge.text  'WAIT' → 'READY'
+波及 Screen.tscn Card/Badge.text  'WAIT' → 'READY'
+直接 Shop.tscn Badge.text  'CLOSED' → 'READY'
+検証用コピー 5シーン読込成功 / 2ファイル変更 / 実効値の変化 4件
+バックアップ <backup>
+APPLIED 2 / Godot 再読込・インスタンス化 5 / プレビューと一致

@@ -1,0 +1,6 @@
+{
+  "scenes": ["Base.tscn", "Shop.tscn"],
+  "node": "Badge",
+  "property": "text",
+  "value": "READY"
+}

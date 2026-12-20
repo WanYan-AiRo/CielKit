@@ -1,0 +1,4 @@
+{
+  "script": "res://cielkit/replay.gd",
+  "capture_ticks": [29, 125, 221]
+}

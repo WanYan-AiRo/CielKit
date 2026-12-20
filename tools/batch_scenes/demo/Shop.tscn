@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="LabelSettings" path="res://shared.tres" id="1_style"]
+
+[node name="Shop" type="Node2D"]
+
+[node name="Badge" type="Label" parent="."]
+label_settings = ExtResource("1_style")
+text = "CLOSED"

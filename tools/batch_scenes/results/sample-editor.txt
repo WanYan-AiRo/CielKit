@@ -1,0 +1,2 @@
+Exit 0 | Completed load for: 'res://West.tscn' remapped 'res://West.tscn' at thread -1
+Exit 0 | Completed load for: 'res://East.tscn' remapped 'res://East.tscn' at thread -1

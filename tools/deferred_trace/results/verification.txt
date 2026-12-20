@@ -1,0 +1,16 @@
+4.7.2.stable.official.ed1daf0bf
+PASS  Native Object and Callable deferred errors have the same target-only frame
+PASS  Normal callback executed exactly once
+PASS  Two different source files and registration lines distinguished
+PASS  Identical runtime errors paired to their respective tickets
+PASS  push_error paired to the script frame
+PASS  Nested queue preserves parent and immediate origin
+PASS  Freed target skipped
+PASS  Warning remains distinct
+PASS  Multiple errors under one registration
+PASS  Argument mismatch is visible
+PASS  Untraced callback and worker thread excluded
+PASS  Later argument-list mutation did not change the queued call
+PASS  Repeated registration on one line distinguished by ID
+PASS  Continuation after await outside scope, new registration starts a new chain
+14 checks passed

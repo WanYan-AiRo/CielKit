@@ -1,0 +1,140 @@
+[
+  {
+    "kind": "node",
+    "path": "Air/Fall",
+    "field": "animation",
+    "before": "fall",
+    "after": "fall_fast",
+    "op": "change"
+  },
+  {
+    "kind": "node",
+    "path": "Dash",
+    "field": "",
+    "after": {
+      "advance_on_start": false,
+      "animation": "dash",
+      "play_mode": "Forward",
+      "position": [
+        680.0,
+        100.0
+      ],
+      "type": "AnimationNodeAnimation",
+      "use_custom_timeline": false
+    },
+    "op": "add"
+  },
+  {
+    "kind": "node",
+    "path": "Rest",
+    "field": "",
+    "before": {
+      "advance_on_start": false,
+      "animation": "rest",
+      "play_mode": "Forward",
+      "position": [
+        680.0,
+        100.0
+      ],
+      "type": "AnimationNodeAnimation",
+      "use_custom_timeline": false
+    },
+    "op": "remove"
+  },
+  {
+    "kind": "transition",
+    "path": "Idle → Dash",
+    "field": "",
+    "after": {
+      "advance_condition": "action",
+      "advance_expression": "",
+      "advance_mode": "Auto",
+      "break_loop_at_end": false,
+      "priority": 1,
+      "reset": true,
+      "switch_mode": "Immediate",
+      "xfade_curve": null,
+      "xfade_time": 0.0
+    },
+    "op": "add"
+  },
+  {
+    "kind": "transition",
+    "path": "Idle → Move",
+    "field": "priority",
+    "before": 1,
+    "after": 2,
+    "op": "change"
+  },
+  {
+    "kind": "transition",
+    "path": "Idle → Move",
+    "field": "xfade_curve.points[1].y",
+    "before": 0.5,
+    "after": 0.75,
+    "op": "change"
+  },
+  {
+    "kind": "transition",
+    "path": "Idle → Move",
+    "field": "xfade_time",
+    "before": 0.125,
+    "after": 0.25,
+    "op": "change"
+  },
+  {
+    "kind": "transition",
+    "path": "Idle → Rest",
+    "field": "",
+    "before": {
+      "advance_condition": "action",
+      "advance_expression": "",
+      "advance_mode": "Auto",
+      "break_loop_at_end": false,
+      "priority": 1,
+      "reset": true,
+      "switch_mode": "Immediate",
+      "xfade_curve": null,
+      "xfade_time": 0.0
+    },
+    "op": "remove"
+  },
+  {
+    "kind": "transition",
+    "path": "Move → Air",
+    "field": "advance_condition",
+    "before": "airborne",
+    "after": "jump",
+    "op": "change"
+  },
+  {
+    "kind": "parameter",
+    "path": "parameters/Move/blend_position",
+    "field": "",
+    "before": 0.25,
+    "after": 0.75,
+    "op": "change"
+  },
+  {
+    "kind": "parameter",
+    "path": "parameters/conditions/airborne",
+    "field": "",
+    "before": false,
+    "op": "remove"
+  },
+  {
+    "kind": "parameter",
+    "path": "parameters/conditions/jump",
+    "field": "",
+    "after": false,
+    "op": "add"
+  },
+  {
+    "kind": "parameter",
+    "path": "parameters/conditions/moving",
+    "field": "",
+    "before": false,
+    "after": true,
+    "op": "change"
+  }
+]

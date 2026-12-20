@@ -1,0 +1,12 @@
+4.7.2.stable.official.ed1daf0bf
+PASS bool, float, int, Vector2 insertion and Vector2 replacement
+PASS local inherited override preserved parent, UTF-8 text and CRLF
+PASS demo preview read-only, apply, untouched files, backups and idempotence
+PASS inherited value, explicit override, nested instance and shared resource warnings
+PASS demo headless editor opened Base.tscn, Shop.tscn, Child.tscn, Pinned.tscn, Screen.tscn
+PASS missing nodes, inherited-only edits, wrong type, resource edits and path traversal blocked
+PASS external resource changed after preview, stale apply rejected
+PASS rollback after injected second write failure
+PASS rollback after injected reload failure
+PASS sample preview read-only, apply, untouched files, backups and idempotence
+PASS sample headless editor opened West.tscn, East.tscn

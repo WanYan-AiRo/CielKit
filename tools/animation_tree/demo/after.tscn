@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a6nj7"]
+animation = &"fall_fast"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4havv"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_q8rar"]
+state_machine_type = 1
+states/Fall/node = SubResource("AnimationNodeAnimation_a6nj7")
+states/Fall/position = Vector2(500, 70)
+transitions = ["Start", "Fall", SubResource("AnimationNodeStateMachineTransition_4havv")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lr2k0"]
+animation = &"dash"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cf50l"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dotqv"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8lg5r"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_pa4u7"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_dotqv")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"walk"
+blend_point_1/node = SubResource("AnimationNodeAnimation_8lg5r")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_01l6o"]
+advance_mode = 2
+
+[sub_resource type="Curve" id="Curve_v6q2o"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 0.75), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_or0sn"]
+xfade_time = 0.25
+xfade_curve = SubResource("Curve_v6q2o")
+priority = 2
+advance_mode = 2
+advance_condition = &"moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j0g5i"]
+advance_mode = 2
+advance_condition = &"stop"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4weq7"]
+advance_mode = 2
+advance_condition = &"jump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f34h3"]
+advance_mode = 2
+advance_condition = &"action"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_aqxsq"]
+states/Air/node = SubResource("AnimationNodeStateMachine_q8rar")
+states/Air/position = Vector2(500, 240)
+states/Dash/node = SubResource("AnimationNodeAnimation_lr2k0")
+states/Dash/position = Vector2(680, 100)
+states/Idle/node = SubResource("AnimationNodeAnimation_cf50l")
+states/Idle/position = Vector2(320, 100)
+states/Move/node = SubResource("AnimationNodeBlendSpace1D_pa4u7")
+states/Move/position = Vector2(500, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_01l6o"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_or0sn"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_j0g5i"), "Move", "Air", SubResource("AnimationNodeStateMachineTransition_4weq7"), "Idle", "Dash", SubResource("AnimationNodeStateMachineTransition_f34h3")]
+
+[node name="Hero" type="Node" unique_id=525799085]
+
+[node name="Motion" type="AnimationTree" parent="." unique_id=453180374]
+active = false
+tree_root = SubResource("AnimationNodeStateMachine_aqxsq")
+parameters/conditions/action = false
+parameters/conditions/jump = false
+parameters/conditions/moving = true
+parameters/conditions/stop = false
+parameters/Move/blend_position = 0.75

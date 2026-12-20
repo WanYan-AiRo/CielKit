@@ -1,0 +1,69 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CIEL_QUEUE {"id":1,"method":"schedule_child","origin":{"function":"_init","line":8,"source":"res://demo/edge_cases.gd"},"parent":0}
+CIEL_QUEUE {"id":2,"method":"queue_free","origin":{"function":"_init","line":10,"source":"res://demo/edge_cases.gd"},"parent":0}
+CIEL_QUEUE {"id":3,"method":"warn_only","origin":{"function":"_init","line":12,"source":"res://demo/edge_cases.gd"},"parent":0}
+CIEL_QUEUE {"id":4,"method":"two_errors","origin":{"function":"_init","line":13,"source":"res://demo/edge_cases.gd"},"parent":0}
+CIEL_QUEUE {"id":5,"method":"update_slot","origin":{"function":"_init","line":14,"source":"res://demo/edge_cases.gd"},"parent":0}
+CIEL_QUEUE {"id":6,"method":"worker_during_callback","origin":{"function":"_init","line":15,"source":"res://demo/edge_cases.gd"},"parent":0}
+CIEL_QUEUE {"id":7,"method":"update_slot","origin":{"function":"_init","line":17,"source":"res://demo/edge_cases.gd"},"parent":0}
+CIEL_QUEUE {"id":8,"method":"update_slot","origin":{"function":"schedule_child","line":22,"source":"res://demo/edge_cases.gd"},"parent":1}
+[Ciel #1] res://demo/edge_cases.gd:8 (_init) -> schedule_child [returned]
+CIEL_RESULT {"id":1,"issues":[],"method":"schedule_child","origin":{"function":"_init","line":8,"source":"res://demo/edge_cases.gd"},"parent":0,"status":"returned"}
+[Ciel #2] res://demo/edge_cases.gd:10 (_init) -> queue_free [skipped_invalid_target]
+CIEL_RESULT {"id":2,"issues":[],"method":"queue_free","origin":{"function":"_init","line":10,"source":"res://demo/edge_cases.gd"},"parent":0,"status":"skipped_invalid_target"}
+WARNING: Intentional warning
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] warn_only (res://demo/edge_cases.gd:25)
+         [1] _invoke (res://cielkit/deferred_trace.gd:50)
+         [2] _dispatch (res://cielkit/deferred_trace.gd:37)
+[Ciel #3] res://demo/edge_cases.gd:12 (_init) -> warn_only [warning_logged]
+  [Ciel #3] res://demo/edge_cases.gd:25 (warn_only) | Intentional warning
+CIEL_RESULT {"id":3,"issues":[{"frames":[{"function":"warn_only","line":25,"source":"res://demo/edge_cases.gd"},{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},{"function":"_dispatch","line":37,"source":"res://cielkit/deferred_trace.gd"}],"message":"Intentional warning","reported_at":{"function":"push_warning","line":1033,"source":"core/variant/variant_utility.cpp"},"type":1}],"method":"warn_only","origin":{"function":"_init","line":12,"source":"res://demo/edge_cases.gd"},"parent":0,"status":"warning_logged"}
+ERROR: First diagnostic
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] two_errors (res://demo/edge_cases.gd:28)
+       [1] _invoke (res://cielkit/deferred_trace.gd:50)
+       [2] _dispatch (res://cielkit/deferred_trace.gd:37)
+ERROR: Second diagnostic
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] two_errors (res://demo/edge_cases.gd:29)
+       [1] _invoke (res://cielkit/deferred_trace.gd:50)
+       [2] _dispatch (res://cielkit/deferred_trace.gd:37)
+[Ciel #4] res://demo/edge_cases.gd:13 (_init) -> two_errors [error_logged]
+  [Ciel #4] res://demo/edge_cases.gd:28 (two_errors) | First diagnostic
+  [Ciel #4] res://demo/edge_cases.gd:29 (two_errors) | Second diagnostic
+CIEL_RESULT {"id":4,"issues":[{"frames":[{"function":"two_errors","line":28,"source":"res://demo/edge_cases.gd"},{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},{"function":"_dispatch","line":37,"source":"res://cielkit/deferred_trace.gd"}],"message":"First diagnostic","reported_at":{"function":"push_error","line":1023,"source":"core/variant/variant_utility.cpp"},"type":0},{"frames":[{"function":"two_errors","line":29,"source":"res://demo/edge_cases.gd"},{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},{"function":"_dispatch","line":37,"source":"res://cielkit/deferred_trace.gd"}],"message":"Second diagnostic","reported_at":{"function":"push_error","line":1023,"source":"core/variant/variant_utility.cpp"},"type":0}],"method":"two_errors","origin":{"function":"_init","line":13,"source":"res://demo/edge_cases.gd"},"parent":0,"status":"error_logged"}
+SCRIPT ERROR: Invalid call to function 'RefCounted(worker.gd)::update_slot (Callable)'. Expected 1 argument(s).
+          at: _invoke (res://cielkit/deferred_trace.gd:50)
+          GDScript backtrace (most recent call first):
+              [0] _invoke (res://cielkit/deferred_trace.gd:50)
+              [1] _dispatch (res://cielkit/deferred_trace.gd:37)
+[Ciel #5] res://demo/edge_cases.gd:14 (_init) -> update_slot [error_logged]
+  [Ciel #5] res://cielkit/deferred_trace.gd:50 (_invoke) | Invalid call to function 'RefCounted(worker.gd)::update_slot (Callable)'. Expected 1 argument(s).
+CIEL_RESULT {"id":5,"issues":[{"frames":[{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},{"function":"_dispatch","line":37,"source":"res://cielkit/deferred_trace.gd"}],"message":"Invalid call to function 'RefCounted(worker.gd)::update_slot (Callable)'. Expected 1 argument(s).","reported_at":{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},"type":2}],"method":"update_slot","origin":{"function":"_init","line":14,"source":"res://demo/edge_cases.gd"},"parent":0,"status":"error_logged"}
+ERROR: Background error, outside scope
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] background (res://demo/edge_cases.gd:37)
+[Ciel #6] res://demo/edge_cases.gd:15 (_init) -> worker_during_callback [returned]
+CIEL_RESULT {"id":6,"issues":[],"method":"worker_during_callback","origin":{"function":"_init","line":15,"source":"res://demo/edge_cases.gd"},"parent":0,"status":"returned"}
+Slot 0 = ready
+[Ciel #7] res://demo/edge_cases.gd:17 (_init) -> update_slot [returned]
+CIEL_RESULT {"id":7,"issues":[],"method":"update_slot","origin":{"function":"_init","line":17,"source":"res://demo/edge_cases.gd"},"parent":0,"status":"returned"}
+ERROR: Untraced error, outside scope
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] untracked (res://demo/edge_cases.gd:40)
+SCRIPT ERROR: Out of bounds get index '7' (on base: 'Array')
+          at: update_slot (res://demo/worker.gd:5)
+          GDScript backtrace (most recent call first):
+              [0] update_slot (res://demo/worker.gd:5)
+              [1] _invoke (res://cielkit/deferred_trace.gd:50)
+              [2] _dispatch (res://cielkit/deferred_trace.gd:37)
+[Ciel #8 parent=#1] res://demo/edge_cases.gd:22 (schedule_child) -> update_slot [error_logged]
+  [Ciel #8] res://demo/worker.gd:5 (update_slot) | Out of bounds get index '7' (on base: 'Array')
+CIEL_RESULT {"id":8,"issues":[{"frames":[{"function":"update_slot","line":5,"source":"res://demo/worker.gd"},{"function":"_invoke","line":50,"source":"res://cielkit/deferred_trace.gd"},{"function":"_dispatch","line":37,"source":"res://cielkit/deferred_trace.gd"}],"message":"Out of bounds get index '7' (on base: 'Array')","reported_at":{"function":"update_slot","line":5,"source":"res://demo/worker.gd"},"type":2}],"method":"update_slot","origin":{"function":"schedule_child","line":22,"source":"res://demo/edge_cases.gd"},"parent":1,"status":"error_logged"}

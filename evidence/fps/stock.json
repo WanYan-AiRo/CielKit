@@ -1,0 +1,18 @@
+{
+  "version": "4.7.2.stable.official.ed1daf0bf",
+  "variant": "stock",
+  "samples": {
+    "short_default": [],
+    "short_standard": [],
+    "long_standard": [
+      [
+        "60",
+        "16.66"
+      ],
+      [
+        "60",
+        "16.66"
+      ]
+    ]
+  }
+}

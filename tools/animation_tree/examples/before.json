@@ -1,0 +1,263 @@
+{
+  "machine": {
+    "nodes": {
+      "Air": {
+        "nodes": {
+          "End": {
+            "position": [
+              900.0,
+              100.0
+            ],
+            "type": "End"
+          },
+          "Fall": {
+            "advance_on_start": false,
+            "animation": "fall",
+            "play_mode": "Forward",
+            "position": [
+              500.0,
+              70.0
+            ],
+            "type": "AnimationNodeAnimation",
+            "use_custom_timeline": false
+          },
+          "Start": {
+            "position": [
+              200.0,
+              100.0
+            ],
+            "type": "Start"
+          }
+        },
+        "outgoing_order": {
+          "Start": [
+            "Fall"
+          ]
+        },
+        "position": [
+          500.0,
+          240.0
+        ],
+        "settings": {
+          "allow_transition_to_self": false,
+          "reset_ends": false,
+          "state_machine_type": "Nested"
+        },
+        "transitions": {
+          "Start": {
+            "Fall": {
+              "advance_condition": "",
+              "advance_expression": "",
+              "advance_mode": "Auto",
+              "break_loop_at_end": false,
+              "priority": 1,
+              "reset": true,
+              "switch_mode": "Immediate",
+              "xfade_curve": null,
+              "xfade_time": 0.0
+            }
+          }
+        },
+        "type": "AnimationNodeStateMachine"
+      },
+      "End": {
+        "position": [
+          900.0,
+          100.0
+        ],
+        "type": "End"
+      },
+      "Idle": {
+        "advance_on_start": false,
+        "animation": "idle",
+        "play_mode": "Forward",
+        "position": [
+          320.0,
+          100.0
+        ],
+        "type": "AnimationNodeAnimation",
+        "use_custom_timeline": false
+      },
+      "Move": {
+        "blend_mode": 0,
+        "cyclic_length": 0.0,
+        "max_space": 1.0,
+        "min_space": -1.0,
+        "points": [
+          {
+            "at": -1.0,
+            "name": "walk",
+            "node": {
+              "advance_on_start": false,
+              "animation": "walk",
+              "play_mode": "Forward",
+              "type": "AnimationNodeAnimation",
+              "use_custom_timeline": false
+            }
+          },
+          {
+            "at": 1.0,
+            "name": "run",
+            "node": {
+              "advance_on_start": false,
+              "animation": "run",
+              "play_mode": "Forward",
+              "type": "AnimationNodeAnimation",
+              "use_custom_timeline": false
+            }
+          }
+        ],
+        "position": [
+          500.0,
+          100.0
+        ],
+        "sync_mode": 0,
+        "type": "AnimationNodeBlendSpace1D"
+      },
+      "Rest": {
+        "advance_on_start": false,
+        "animation": "rest",
+        "play_mode": "Forward",
+        "position": [
+          680.0,
+          100.0
+        ],
+        "type": "AnimationNodeAnimation",
+        "use_custom_timeline": false
+      },
+      "Start": {
+        "position": [
+          200.0,
+          100.0
+        ],
+        "type": "Start"
+      }
+    },
+    "outgoing_order": {
+      "Idle": [
+        "Move",
+        "Rest"
+      ],
+      "Move": [
+        "Idle",
+        "Air"
+      ],
+      "Start": [
+        "Idle"
+      ]
+    },
+    "settings": {
+      "allow_transition_to_self": false,
+      "reset_ends": false,
+      "state_machine_type": "Root"
+    },
+    "transitions": {
+      "Idle": {
+        "Move": {
+          "advance_condition": "moving",
+          "advance_expression": "",
+          "advance_mode": "Auto",
+          "break_loop_at_end": false,
+          "priority": 1,
+          "reset": true,
+          "switch_mode": "Immediate",
+          "xfade_curve": {
+            "bake_resolution": 100,
+            "domain": [
+              0.0,
+              1.0
+            ],
+            "points": [
+              {
+                "left_mode": 0,
+                "left_tangent": 0.0,
+                "right_mode": 0,
+                "right_tangent": 0.0,
+                "x": 0.0,
+                "y": 0.0
+              },
+              {
+                "left_mode": 0,
+                "left_tangent": 0.0,
+                "right_mode": 0,
+                "right_tangent": 0.0,
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "left_mode": 0,
+                "left_tangent": 0.0,
+                "right_mode": 0,
+                "right_tangent": 0.0,
+                "x": 1.0,
+                "y": 1.0
+              }
+            ],
+            "range": [
+              0.0,
+              1.0
+            ]
+          },
+          "xfade_time": 0.125
+        },
+        "Rest": {
+          "advance_condition": "action",
+          "advance_expression": "",
+          "advance_mode": "Auto",
+          "break_loop_at_end": false,
+          "priority": 1,
+          "reset": true,
+          "switch_mode": "Immediate",
+          "xfade_curve": null,
+          "xfade_time": 0.0
+        }
+      },
+      "Move": {
+        "Air": {
+          "advance_condition": "airborne",
+          "advance_expression": "",
+          "advance_mode": "Auto",
+          "break_loop_at_end": false,
+          "priority": 1,
+          "reset": true,
+          "switch_mode": "Immediate",
+          "xfade_curve": null,
+          "xfade_time": 0.0
+        },
+        "Idle": {
+          "advance_condition": "stop",
+          "advance_expression": "",
+          "advance_mode": "Auto",
+          "break_loop_at_end": false,
+          "priority": 1,
+          "reset": true,
+          "switch_mode": "Immediate",
+          "xfade_curve": null,
+          "xfade_time": 0.0
+        }
+      },
+      "Start": {
+        "Idle": {
+          "advance_condition": "",
+          "advance_expression": "",
+          "advance_mode": "Auto",
+          "break_loop_at_end": false,
+          "priority": 1,
+          "reset": true,
+          "switch_mode": "Immediate",
+          "xfade_curve": null,
+          "xfade_time": 0.0
+        }
+      }
+    },
+    "type": "AnimationNodeStateMachine"
+  },
+  "parameters": {
+    "parameters/Move/blend_position": 0.25,
+    "parameters/conditions/action": false,
+    "parameters/conditions/airborne": false,
+    "parameters/conditions/moving": false,
+    "parameters/conditions/stop": false
+  },
+  "schema": "cielkit.state-machine/1"
+}

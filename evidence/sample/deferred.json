@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "issues": [],
+    "method": "start",
+    "origin": {
+      "function": "_initialize",
+      "line": 7,
+      "source": "res://cielkit/replay.gd"
+    },
+    "parent": 0,
+    "status": "returned"
+  }
+]

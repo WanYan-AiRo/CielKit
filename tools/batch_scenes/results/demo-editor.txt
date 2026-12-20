@@ -1,0 +1,5 @@
+Exit 0 | Completed load for: 'res://Base.tscn' remapped 'res://Base.tscn' at thread -1
+Exit 0 | Completed load for: 'res://Shop.tscn' remapped 'res://Shop.tscn' at thread -1
+Exit 0 | Completed load for: 'res://Child.tscn' remapped 'res://Child.tscn' at thread -1
+Exit 0 | Completed load for: 'res://Pinned.tscn' remapped 'res://Pinned.tscn' at thread -1
+Exit 0 | Completed load for: 'res://Screen.tscn' remapped 'res://Screen.tscn' at thread -1

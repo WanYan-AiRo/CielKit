@@ -1,0 +1,21 @@
+{
+  "Base.tscn": {
+    "Badge": "READY",
+    "Other": "WAIT"
+  },
+  "Child.tscn": {
+    "Badge": "READY",
+    "Other": "WAIT"
+  },
+  "Pinned.tscn": {
+    "Badge": "LOCKED",
+    "Other": "WAIT"
+  },
+  "Screen.tscn": {
+    "Card/Badge": "READY",
+    "Card/Other": "WAIT"
+  },
+  "Shop.tscn": {
+    "Badge": "READY"
+  }
+}

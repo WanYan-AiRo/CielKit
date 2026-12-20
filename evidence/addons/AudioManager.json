@@ -1,0 +1,206 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "driver": "Dummy",
+  "expected": 32,
+  "passed": 32,
+  "errors": [],
+  "results": [
+    {
+      "pass": true,
+      "test": "buses",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "defaults",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "invalid_levels",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "invalid_play",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "pcm_tone",
+      "values": {
+        "hz": 440,
+        "rms": 0.176889882418474
+      }
+    },
+    {
+      "pass": true,
+      "test": "same_track",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "pcm_half",
+      "values": {
+        "ratio": 0.500121245178739,
+        "rms": 0.0884663882546482
+      }
+    },
+    {
+      "pass": true,
+      "test": "pcm_mute",
+      "values": {
+        "rms": 0.0
+      }
+    },
+    {
+      "pass": true,
+      "test": "pcm_se_only",
+      "values": {
+        "rms": 0.17684759809758
+      }
+    },
+    {
+      "pass": true,
+      "test": "pcm_zero",
+      "values": {
+        "rms": 0.0
+      }
+    },
+    {
+      "pass": true,
+      "test": "fade_in",
+      "values": {
+        "partial": 0.40625
+      }
+    },
+    {
+      "pass": true,
+      "test": "crossfade",
+      "values": {
+        "frames": 51
+      }
+    },
+    {
+      "pass": true,
+      "test": "pcm_overlap",
+      "values": {
+        "max_weaker_amplitude": 0.0803819529465686,
+        "window_ms": 50
+      }
+    },
+    {
+      "pass": true,
+      "test": "reverse",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "interrupt",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "fade_out",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "se_limit",
+      "values": {
+        "accepted": 4,
+        "requested": 5
+      }
+    },
+    {
+      "pass": true,
+      "test": "se_reuse",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "stop_all",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "loop",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "record",
+      "values": {
+        "frames": 192512,
+        "peak": 0.220914334058762,
+        "rate": 44100
+      }
+    },
+    {
+      "pass": true,
+      "test": "coexist",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "cleanup",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "empty",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "save",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "schema",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "restart",
+      "values": {
+        "bgm": 73,
+        "muted": false,
+        "se": 36
+      }
+    },
+    {
+      "pass": true,
+      "test": "backup",
+      "values": {
+        "bgm": 24,
+        "muted": true,
+        "se": 81
+      }
+    },
+    {
+      "pass": true,
+      "test": "corrupt",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "demo_buttons",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "demo_settings",
+      "values": {}
+    },
+    {
+      "pass": true,
+      "test": "demo_stop",
+      "values": {}
+    }
+  ]
+}

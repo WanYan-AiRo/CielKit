@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="AnimationNodeStateMachine" path="res://demo/machine.tres" id="1_eykb7"]
+
+[node name="Hero" type="Node" unique_id=1044471630]
+
+[node name="Motion" type="AnimationTree" parent="." unique_id=406019915]
+active = false
+tree_root = ExtResource("1_eykb7")
+parameters/conditions/action = false
+parameters/conditions/airborne = false
+parameters/conditions/moving = false
+parameters/conditions/stop = false
+parameters/Move/blend_position = 0.25
